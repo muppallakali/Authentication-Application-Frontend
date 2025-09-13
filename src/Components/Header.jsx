@@ -1,0 +1,17 @@
+import React, { useContext } from 'react'
+import { assets } from '../assets/asset'
+import { providerContext } from '../Context/AppContext'
+
+export default function Header() {
+  const{userData}=useContext(providerContext)
+  return (
+    <div className="text-center d-flex flex-column align-items-center justify-content-center py-5 px-3">
+      <img src={assets.header} alt="header" width={120} className='mb-4' />
+      <h5 className="fw-semibold">Hey {userData?userData.name:"Developer"}<span>👋🏻</span></h5>
+      <h1 className="fw-bold display-5 mb-3">Welcome to our product</h1>
+      <p className='text-muted fs-5 mb-4 'style={{maxWidth:"500px"}}>let's start with quick product tour and you can setup the authentication in no time!</p>
+      <div className="btn btn-outline-dark rounded-pill px-4 py-2">Get Started</div>
+
+    </div>
+  )
+}
